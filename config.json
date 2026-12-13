@@ -1,0 +1,128 @@
+{
+  "profiles": {
+    "writing": [
+      {
+        "provider": "blockrun",
+        "model": "nvidia/nemotron-3-super-120b"
+      },
+      {
+        "provider": "blockrun",
+        "model": "stepfun/step-5-preview"
+      },
+      {
+        "provider": "kilo",
+        "model": "nvidia/nemotron-3.5-lightning:free"
+      },
+      {
+        "provider": "zai",
+        "model": "glm-4.7-flash"
+      },
+      {
+        "provider": "google",
+        "model": "gemini-3.8-flash"
+      }
+    ],
+    "coding": [
+      {
+        "provider": "blockrun",
+        "model": "poolside/laguna-xs-2.1"
+      },
+      {
+        "provider": "zai",
+        "model": "glm-4.7-flash"
+      },
+      {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b"
+      },
+      {
+        "provider": "openrouter",
+        "model": "cohere/north-mini-code:free"
+      }
+    ],
+    "fast": [
+      {
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      },
+      {
+        "provider": "kilo",
+        "model": "nvidia/nemotron-3.5-lightning:free"
+      },
+      {
+        "provider": "blockrun",
+        "model": "nvidia/nemotron-3.5-lightning"
+      }
+    ],
+    "longctx": [
+      {
+        "provider": "google",
+        "model": "gemini-3.8-flash"
+      },
+      {
+        "provider": "blockrun",
+        "model": "nvidia/nemotron-3-ultra-550b"
+      },
+      {
+        "provider": "openrouter",
+        "model": "nvidia/nemotron-3-ultra-550b-a55b:free"
+      }
+    ],
+    "vision": [
+      {
+        "provider": "zai",
+        "model": "glm-4.6v-flash"
+      },
+      {
+        "provider": "blockrun",
+        "model": "nvidia/nemotron-3-super-120b"
+      },
+      {
+        "provider": "google",
+        "model": "gemini-3.8-flash"
+      }
+    ]
+  },
+  "providers": {
+    "blockrun": {
+      "base_url": "https://blockrun.ai/api/v1",
+      "key_env": null,
+      "note": "免注册免key，实测可用；提示词可能被用于改进服务，勿发敏感数据"
+    },
+    "kilo": {
+      "base_url": "https://ai-gateway.kilo.ai/api/v1",
+      "key_env": null,
+      "note": "匿名可用200次/小时/IP，key可选；实测偶发超时/空回复"
+    },
+    "ovh": {
+      "base_url": "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1",
+      "key_env": "OVH_API_KEY",
+      "note": "匿名2RPM，实测429；有key才稳"
+    },
+    "groq": {
+      "base_url": "https://api.groq.com/openai/v1",
+      "key_env": "GROQ_API_KEY",
+      "note": "邮箱注册免绑卡，30RPM/1000次每天，速度最快"
+    },
+    "openrouter": {
+      "base_url": "https://openrouter.ai/api/v1",
+      "key_env": "OPENROUTER_API_KEY",
+      "note": "邮箱注册免绑卡，:free模型20RPM/50次每天"
+    },
+    "google": {
+      "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
+      "key_env": "GOOGLE_AI_STUDIO_API_KEY",
+      "note": "Google账号免绑卡，Gemini Flash免费档，1M上下文带视觉；免费档提示词可能被用于改进产品"
+    },
+    "zai": {
+      "base_url": "https://api.z.ai/api/paas/v4",
+      "key_env": "Z_AI_API_KEY",
+      "note": "邮箱注册免绑卡，GLM Flash免费约1000次/天，中文与编码强"
+    },
+    "cloudflare": {
+      "base_url": "https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/v1",
+      "key_env": "CLOUDFLARE_WORKERS_AI_API_KEY",
+      "note": "已有Cloudflare账号，10000 neurons/天免费"
+    }
+  }
+}
